@@ -29,7 +29,8 @@ simulated camera; PDF output of all three print formats; tag QR codes at 203 dpi
 
 ## Status and decisions
 
-Working build. **Not yet tried on real tablets, a real camera, two devices on a hotspot, Safari or a thermal printer.**
+Live at https://decksync.vercel.app, from `main` at https://github.com/Billyammm/decksync. The live site passed the same desktop
+browser checks on 12 December 2026. **Not yet tried on real tablets, a real camera, two devices on a hotspot, Safari or a thermal printer.**
 
 ### Where things are
 
@@ -89,7 +90,7 @@ or it will be dropped on import and sync.
 
 **Before real use**
 
-1. Push to GitHub, deploy to Vercel (it detects Vite: build `npm run build`, output `dist`), and open the HTTPS address once on each tablet while online. Cameras and offline use require HTTPS.
+1. Open https://decksync.vercel.app once on each tablet while online, then add it to the home screen. Cameras and offline use require HTTPS.
 2. Try it at the pier: camera scanning in sunlight, sync over a phone hotspot, wet-hand signing, iPad Safari.
 3. Print on the actual 58 mm or 80 mm printer. It needs a system print driver. Some drivers limit page length, and a
    12-passenger strip is about 66 cm long.
