@@ -1,0 +1,11 @@
+node_modules
+dist
+*.log
+*.local
+.env*
+.vercel
+.DS_Store
+Thumbs.db
+
+# Backups hold passenger medical notes and signatures
+decksync-backup-*.json

@@ -1,0 +1,85 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('../assets/fonts/atkinson-hyperlegible-next-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('../assets/fonts/atkinson-hyperlegible-next-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Daylight palette: every text/background pair used in the app is at least 4.5:1, most are above 7:1. */
+@theme {
+  --font-sans: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+
+  --color-ink: #0b1b26;
+  --color-ink-soft: #3a4d5a;
+  --color-paper: #ffffff;
+  --color-deck: #edf2f5;
+  --color-line: #b5c3cc;
+  --color-line-strong: #647885;
+
+  --color-sea: #06395c;
+  --color-sea-bright: #0a5a8f;
+  --color-sea-tint: #dcebf5;
+
+  --color-pier: #3a4d5a;
+  --color-out: #a83c00;
+  --color-out-tint: #fff0e3;
+  --color-returned: #0b6238;
+  --color-returned-tint: #e2f4ea;
+  --color-intro: #5b2a9b;
+  --color-danger: #a8071a;
+  --color-danger-tint: #fdeaec;
+
+  --color-team-a: #0a5a8f;
+  --color-team-b: #8a1c5b;
+  --color-team-c: #0b6238;
+  --color-team-d: #8a4b00;
+  --color-team-e: #5b2a9b;
+  --color-team-f: #00626b;
+  --color-team-g: #a8071a;
+  --color-team-h: #3a4d5a;
+
+  --spacing-touch: 3rem;
+  --radius-control: 0.5rem;
+}
+
+@layer base {
+  html { background: var(--color-deck); color: var(--color-ink); -webkit-text-size-adjust: 100%; }
+  body { min-height: 100dvh; font-size: 1.0625rem; line-height: 1.4; touch-action: manipulation; }
+  button, label, select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-sea-bright); outline-offset: 2px; }
+  ::selection { background: var(--color-sea); color: white; }
+  input, textarea { caret-color: var(--color-sea); }
+  ::placeholder { color: var(--color-ink-soft); opacity: 1; }
+}
+
+@layer components {
+  .btn, .btn-primary, .btn-plain, .btn-danger {
+    @apply inline-flex min-h-touch items-center justify-center gap-2 rounded-control border-2 px-4 py-2 text-center font-bold leading-tight transition-colors duration-150;
+  }
+  :is(.btn, .btn-primary, .btn-plain, .btn-danger):disabled { @apply border-line bg-deck text-ink-soft; }
+  .btn-primary { @apply border-sea bg-sea text-white enabled:hover:bg-sea-bright enabled:active:bg-ink; }
+  .btn-plain { @apply border-line-strong bg-paper text-ink enabled:hover:bg-sea-tint enabled:active:bg-line; }
+  .btn-danger { @apply border-danger bg-paper text-danger enabled:hover:bg-danger-tint enabled:active:bg-danger enabled:active:text-white; }
+  .field { @apply min-h-touch w-full min-w-0 rounded-control border-2 border-line-strong bg-paper px-3 py-2 text-ink; }
+  .label { @apply mb-1 block font-bold; }
+  .chip { @apply inline-flex items-start gap-1.5 rounded-control px-2 py-1 text-base font-bold leading-snug; }
+  .note { @apply rounded-control border-2 p-3; }
+  .section-title { @apply mb-3 mt-8 text-xl font-bold first:mt-0; }
+}
+
+dialog::backdrop { background: rgb(11 27 38 / 0.6); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
